@@ -1,3 +1,5 @@
+<p align="center"><a href="https://ns3solutions.in"><img src=".github/banners/ns3-solutions.jpg" alt="NS3 Solutions" width="100%" align="top"></a><img src=".github/banners/mocksaas.png" alt="mocksaas: test AI agents against business apps on your own machine" width="100%" align="top"></p>
+
 # mocksaas
 
 **Eleven business and AI APIs on localhost, for testing AI agents and automations.**
