@@ -1,0 +1,173 @@
+{
+  "slack": {
+    "channels": [
+      {
+        "name": "support"
+      },
+      {
+        "name": "refund-approvals"
+      }
+    ],
+    "users": [
+      {
+        "name": "Asha",
+        "email": "asha@example.com"
+      }
+    ]
+  },
+  "gmail": {
+    "address": "support@example.com",
+    "messages": [
+      {
+        "from": "ravi@example.com",
+        "subject": "Refund for order 1042",
+        "text": "The kettle arrived broken. Please refund me."
+      },
+      {
+        "from": "news@example.com",
+        "subject": "Weekly digest",
+        "text": "Ten things that happened this week."
+      }
+    ]
+  },
+  "hubspot": {
+    "contacts": [
+      {
+        "email": "ravi@example.com",
+        "firstname": "Ravi",
+        "lifecyclestage": "customer"
+      }
+    ]
+  },
+  "stripe": {
+    "customers": [
+      {
+        "id": "cus_ravi",
+        "email": "ravi@example.com",
+        "name": "Ravi"
+      }
+    ],
+    "payments": [
+      {
+        "id": "pi_1042",
+        "amount": 249900,
+        "currency": "inr",
+        "customer": "cus_ravi"
+      }
+    ]
+  },
+  "sheets": {
+    "spreadsheets": [
+      {
+        "id": "orders-2026",
+        "title": "Orders",
+        "sheets": {
+          "Orders": [
+            [
+              "Order",
+              "Email",
+              "Total",
+              "Status"
+            ],
+            [
+              1042,
+              "ravi@example.com",
+              2499,
+              "paid"
+            ],
+            [
+              1043,
+              "mei@example.com",
+              12000,
+              "paid"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "calendar": {
+    "calendars": [
+      {
+        "id": "primary",
+        "timeZone": "Asia/Kolkata",
+        "events": [
+          {
+            "summary": "Weekly review",
+            "start": {
+              "dateTime": "2026-03-02T10:00:00+05:30"
+            },
+            "end": {
+              "dateTime": "2026-03-02T11:00:00+05:30"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "notion": {
+    "databases": [
+      {
+        "id": "tasks",
+        "title": "Tasks",
+        "properties": {
+          "Name": "title",
+          "Status": "select",
+          "Estimate": "number",
+          "Done": "checkbox"
+        },
+        "rows": [
+          {
+            "Name": "Call the courier",
+            "Status": "To do",
+            "Estimate": 1
+          },
+          {
+            "Name": "Update refund policy",
+            "Status": "Doing",
+            "Estimate": 3
+          }
+        ]
+      }
+    ]
+  },
+  "airtable": {
+    "bases": [
+      {
+        "id": "appShop",
+        "tables": {
+          "Leads": {
+            "fields": [
+              "Name",
+              "Email",
+              "Stage",
+              "Score"
+            ],
+            "records": [
+              {
+                "Name": "Asha",
+                "Email": "asha@example.com",
+                "Stage": "New",
+                "Score": 40
+              },
+              {
+                "Name": "Tomás",
+                "Email": "tomas@example.com",
+                "Stage": "Won",
+                "Score": 90
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "twilio": {
+    "numbers": [
+      "+15005550006"
+    ],
+    "optedOut": [
+      "+919800000000"
+    ]
+  }
+}

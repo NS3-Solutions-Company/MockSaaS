@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>mocksaas</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--ink:#1d1f21;--dim:#646a70;--line:#dcdcd6;--bad:#b3261e;--write:#0b6b4f}
+@media(prefers-color-scheme:dark){:root{--bg:#16181a;--card:#1f2224;--ink:#e9ebec;--dim:#9ba2a8;--line:#373b3f;--bad:#ff9a92;--write:#67d3ae}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}h1{font-size:18px;margin:0 auto 0 0}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;padding:20px}@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:15px;margin:0 0 8px}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--dim);font-weight:500}td:nth-child(2){overflow-wrap:anywhere}
+tr[tabindex]{cursor:pointer}tr.on{background:color-mix(in srgb,var(--write) 14%,transparent)}tr:focus-visible{outline:2px solid var(--write);outline-offset:-2px}
+.bad{color:var(--bad)}.wrote{color:var(--write);font-weight:600}pre{margin:0 0 20px;padding:12px;background:var(--card);border:1px solid var(--line);overflow:auto;max-height:45vh;font:12.5px/1.5 ui-monospace,monospace}
+select,button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}button{cursor:pointer}form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}form input{flex:1;min-width:180px}
+#dup{padding:10px 20px;background:var(--bad);color:var(--bg)}#dup:empty{display:none}p{color:var(--dim);margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><h1>mocksaas</h1><span id="count" role="status"></span><button id="reset">Start over</button></header>
+<div id="dup" role="status"></div>
+<main>
+<section><h2>Calls</h2><table><thead><tr><th>Time</th><th>Call</th><th>Result</th></tr></thead><tbody id="calls"></tbody></table></section>
+<section>
+<h2>Selected call</h2><pre id="detail">Select a call to see what was sent.</pre>
+<h2>Make the next call fail</h2>
+<form id="fault"><input name="on" aria-label="Service or operation" placeholder="slack chat.postMessage" required><select name="kind" aria-label="How it fails"><option value="lostReply">Done, but the reply is lost</option><option value="429">429 too many requests</option><option value="500">500 server error</option><option value="malformed">Reply cut in half</option></select><button>Add</button><p id="said" role="status"></p></form>
+<h2>Data <select id="service" aria-label="Service"></select></h2><pre id="state"></pre>
+</section>
+</main>
+<script>
+const $=(id)=>document.getElementById(id),get=(p)=>fetch('/_mock/'+p).then((r)=>r.json()),post=(p,b)=>fetch('/_mock/'+p,{method:'POST',headers:{'content-type':'application/json'},body:b&&JSON.stringify(b)});
+let calls=[],chosen=-1,last='';
+const cell=(text,cls)=>Object.assign(document.createElement('td'),{textContent:text,className:cls??''});
+function select(i){chosen=i;$('detail').textContent=JSON.stringify(calls[i],null,2);for(const r of $('calls').rows)r.classList.toggle('on',+r.dataset.i===i)}
+async function refresh(){
+  let state,dup;
+  try{[calls,state,dup]=await Promise.all([get('calls'),get('state'),get('duplicates')])}catch{$('count').textContent='mocksaas has stopped';return}
+  $('count').textContent=calls.length+(calls.length===1?' call':' calls');
+  $('dup').textContent=dup.map((d)=>`${d.service} ${d.operation} was done ${d.times} times with the same content`).join('. ');
+  const now=JSON.stringify(calls);
+  if(now!==last){last=now;$('calls').replaceChildren(...calls.map((c,i)=>{const r=document.createElement('tr');r.dataset.i=i;r.tabIndex=0;r.classList.toggle('on',i===chosen);
+    r.append(cell(new Date(c.at).toLocaleTimeString()),cell(`${c.service} ${c.operation}${c.via?' (agent)':''}`,c.wrote?'wrote':''),cell(`${c.status??'no answer'}${c.fault&&c.fault!==String(c.status)?', '+c.fault:''}`,c.fault||c.status>=400?'bad':''));return r}).reverse())}
+  if(!$('service').options.length)$('service').append(...Object.keys(state).map((s)=>new Option(s,s)));
+  const text=JSON.stringify(state[$('service').value],null,2);if($('state').textContent!==text)$('state').textContent=text;
+}
+$('calls').onclick=(e)=>{const r=e.target.closest('tr');if(r)select(+r.dataset.i)};
+$('calls').onkeydown=(e)=>{if(e.key==='Enter')select(+e.target.dataset.i)};
+$('service').onchange=refresh;
+$('reset').onclick=async()=>{await post('reset');chosen=-1;$('detail').textContent='Select a call to see what was sent.';refresh()};
+$('fault').onsubmit=async(e)=>{e.preventDefault();const f=new FormData(e.target),k=f.get('kind');const r=await post('faults',{on:f.get('on'),...(isNaN(k)?{[k]:true}:{status:+k})});$('said').textContent=r.ok?'The next matching call will fail.':(await r.json()).error};
+refresh();setInterval(refresh,1000);
+</script>
+</body>
+</html>
