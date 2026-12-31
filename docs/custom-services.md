@@ -1,6 +1,6 @@
 # Your own services
 
-A service is an object with five functions. Everything else (faults, chaos, limits, the call log, duplicates, snapshots, the dashboard) comes from mocksaas.
+A service is an object with five functions. Everything else (faults, chaos, limits, the call log, duplicates, snapshots, the dashboard) comes from MockSaaS.
 
 ```js
 import { ApiError, startMocksaas } from 'mocksaas';

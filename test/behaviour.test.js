@@ -104,5 +104,5 @@ test('control endpoints refuse forms from other web pages, and bad addresses do 
   const mock = await start(t);
   for (const path of ['_mock/reset', 'mcp']) assert.equal((await fetch(`${mock.url}/${path}`, { method: 'POST', body: 'a=b', headers: { 'content-type': 'text/plain' } })).status, 415);
   assert.equal((await fetch(`${mock.url}/api/%E0%A4%A`)).status, 400);
-  assert.match(await (await fetch(`${mock.url}/_mock`)).text(), /<title>mocksaas/);
+  assert.match(await (await fetch(`${mock.url}/_mock`)).text(), /<title>MockSaaS/);
 });

@@ -1,12 +1,14 @@
-<p align="center"><a href="https://ns3solutions.in"><img src=".github/banners/ns3-solutions.jpg" alt="NS3 Solutions" width="100%" align="top"></a><img src=".github/banners/mocksaas.png" alt="mocksaas: test AI agents against business apps on your own machine" width="100%" align="top"></p>
+# MockSaaS
 
-# mocksaas
+<p align="center"><a href="https://ns3solutions.in"><img src=".github/banners/ns3-solutions.jpg" alt="NS3 Solutions" width="100%" align="top"></a><img src=".github/banners/mocksaas.png" alt="MockSaaS: test AI agents against business apps on your own machine" width="100%" align="top"></p>
+
+---
 
 **Eleven business and AI APIs on localhost, for testing AI agents and automations.**
 
 Slack, Gmail, Google Sheets, Google Calendar, HubSpot, Stripe, Notion, Airtable and Twilio, plus OpenAI and Anthropic answering from a script you write. An MCP server puts the business tools in front of any agent.
 
-An agent that reads email and issues refunds is hard to test. You can't point it at real customers, and sandbox accounts won't fail when you need them to. mocksaas is one small local server that the official SDKs can talk to. It keeps state, records every call, and can fail in ways the real services do.
+An agent that reads email and issues refunds is hard to test. You can't point it at real customers, and sandbox accounts won't fail when you need them to. MockSaaS is one small local server that the official SDKs can talk to. It keeps state, records every call, and can fail in ways the real services do.
 
 ```js
 import { startMocksaas } from 'mocksaas';
@@ -28,8 +30,8 @@ That `2` is real behaviour. Slack's official SDK retries by default, so your cus
 Needs Node 22.13 or later. It has no dependencies.
 
 ```bash
-npm install --save-dev github:NS3-Solutions-Company/mocksaas    # inside tests
-npx github:NS3-Solutions-Company/mocksaas --port 4010           # as a server, for any language or n8n
+npm install --save-dev github:NS3-Solutions-Company/MockSaaS    # inside tests
+npx github:NS3-Solutions-Company/MockSaaS --port 4010           # as a server, for any language or n8n
 ```
 
 The server has a page at `/_mock` that shows every call as it happens, the data, and any write that was done twice. You can make the next call fail from there.
@@ -148,7 +150,7 @@ await mock.settled(); // every webhook so far has been answered
 | Anthropic | messages with tools and streaming |
 | Stripe | customers; payment intents with confirm and cancel; refunds; events; idempotency keys; signed webhooks |
 
-Anything else returns an error naming the missing endpoint. mocksaas never guesses, because a mock that returns something plausible is worse than one that stops you.
+Anything else returns an error naming the missing endpoint. MockSaaS never guesses, because a mock that returns something plausible is worse than one that stops you.
 
 ## Add your own
 

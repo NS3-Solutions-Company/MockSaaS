@@ -18,7 +18,7 @@
   "author": "NS3 Solutions (https://ns3solutions.in)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NS3-Solutions-Company/mocksaas.git"
+    "url": "git+https://github.com/NS3-Solutions-Company/MockSaaS.git"
   },
   "type": "module",
   "exports": "./src/server.js",

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>mocksaas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MockSaaS</title>
 <style>
 :root{color-scheme:light dark;--bg:#f6f6f4;--card:#fff;--ink:#1d1f21;--dim:#646a70;--line:#dcdcd6;--bad:#b3261e;--write:#0b6b4f}
 @media(prefers-color-scheme:dark){:root{--bg:#16181a;--card:#1f2224;--ink:#e9ebec;--dim:#9ba2a8;--line:#373b3f;--bad:#ff9a92;--write:#67d3ae}}
@@ -17,7 +17,7 @@ select,button,input{font:inherit;color:inherit;background:var(--card);border:1px
 </style>
 </head>
 <body>
-<header><h1>mocksaas</h1><span id="count" role="status"></span><button id="reset">Start over</button></header>
+<header><h1>MockSaaS</h1><span id="count" role="status"></span><button id="reset">Start over</button></header>
 <div id="dup" role="status"></div>
 <main>
 <section><h2>Calls</h2><table><thead><tr><th>Time</th><th>Call</th><th>Result</th></tr></thead><tbody id="calls"></tbody></table></section>
@@ -35,7 +35,7 @@ const cell=(text,cls)=>Object.assign(document.createElement('td'),{textContent:t
 function select(i){chosen=i;$('detail').textContent=JSON.stringify(calls[i],null,2);for(const r of $('calls').rows)r.classList.toggle('on',+r.dataset.i===i)}
 async function refresh(){
   let state,dup;
-  try{[calls,state,dup]=await Promise.all([get('calls'),get('state'),get('duplicates')])}catch{$('count').textContent='mocksaas has stopped';return}
+  try{[calls,state,dup]=await Promise.all([get('calls'),get('state'),get('duplicates')])}catch{$('count').textContent='MockSaaS has stopped';return}
   $('count').textContent=calls.length+(calls.length===1?' call':' calls');
   $('dup').textContent=dup.map((d)=>`${d.service} ${d.operation} was done ${d.times} times with the same content`).join('. ');
   const now=JSON.stringify(calls);
